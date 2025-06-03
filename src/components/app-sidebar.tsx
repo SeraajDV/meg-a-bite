@@ -1,0 +1,84 @@
+"use client";
+
+import {
+  ArrowRightLeft,
+  BookOpenText,
+  FolderSearch,
+  Home,
+  Sheet,
+  Timer,
+} from "lucide-react";
+
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+// Menu items.
+const items = [
+  {
+    title: "Home",
+    url: "/",
+    icon: Home,
+  },
+  {
+    title: "Search Recipe",
+    url: "/search",
+    icon: FolderSearch,
+  },
+  {
+    title: "My Cookbook",
+    url: "/my-cookbook",
+    icon: BookOpenText,
+  },
+  {
+    title: "Converters",
+    url: "/converters",
+    icon: ArrowRightLeft,
+  },
+  {
+    title: "Timer",
+    url: "/timer",
+    icon: Timer,
+  },
+  {
+    title: "Cheat Sheet",
+    url: "/cheat-sheet",
+    icon: Sheet,
+  },
+];
+
+export function AppSidebar() {
+  const pathname = usePathname();
+  return (
+    <Sidebar>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Main menu</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {items.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild isActive={pathname === item.url}>
+                    <Link href={item.url}>
+                      <item.icon className={pathname === item.url ? "text-main" : ""} />
+                      <span className={pathname === item.url ? "text-main" : ""}>{item.title}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+  );
+}
