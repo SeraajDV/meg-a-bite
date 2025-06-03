@@ -1,5 +1,5 @@
 import Header from "@/components/header";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import { ThemeProvider } from "@/providers/theme";
 import { StackProvider, StackTheme } from "@stackframe/stack";
 import type { Metadata } from "next";
@@ -43,8 +43,7 @@ export default function RootLayout({
             <StackTheme>
               <SidebarProvider>
                 <AppSidebar />
-                <SidebarTrigger />
-                <div className="w-full relative">
+                <div className="relative w-full">
                   <Header />
                   {children}
                 </div>
