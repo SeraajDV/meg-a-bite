@@ -129,7 +129,7 @@ export default function Timer({
           <Repeat2 />
         </TimerButton>
       </div>
-      <div className="flex gap-5">
+      <div className="flex gap-5 flex-wrap justify-center">
         <Button onClick={() => {
           handleRestart(30);
         }}>+ 30 sec</Button>
