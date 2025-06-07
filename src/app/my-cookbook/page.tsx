@@ -1,7 +1,9 @@
+import Heading from "@/components/heading";
+
 export default function Page() {
   return (
     <div className="p-2">
-      <h1>My Cookbook Page</h1>
+      <Heading>My Cookbook</Heading>
     </div>
   );
 }

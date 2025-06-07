@@ -7,7 +7,7 @@ export default async function Page({
 }) {
   const { i } = await searchParams;
 
-  const recipe = (await getRecipe(i as string)).meals[0];
+  const recipe = (await getRecipe(i as string)).meals[0] || null;
   console.log(recipe);
 
   if (!recipe) {
