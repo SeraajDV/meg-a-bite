@@ -1,6 +1,6 @@
+import Heading from "@/components/heading";
 import RecipeCard from "@/components/recipe-card";
 import { getRecipes } from "../actions";
-import Heading from "@/components/heading";
 
 export default async function Page({
   searchParams,

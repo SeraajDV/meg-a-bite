@@ -11,7 +11,6 @@ export async function getRecipes(searchTerm: string): Promise<MealsResponse> {
     { method: "GET" },
   );
   const data = await response.json();
-  console.log(data);
   return data;
 }
 
