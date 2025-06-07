@@ -132,19 +132,25 @@ export default function Timer({
       <div className="flex gap-5 flex-wrap justify-center">
         <Button onClick={() => {
           handleRestart(30);
-        }}>+ 30 sec</Button>
+        }}>30 sec</Button>
         <Button onClick={() => {
           handleRestart(60);
-        }}>+ 5 min</Button>
+        }}>5 min</Button>
         <Button onClick={() => {
           handleRestart(600);
-        }}>+ 10 min</Button>
+        }}>10 min</Button>
+        <Button onClick={() => {
+          handleRestart(1200);
+        }}>20 min</Button>
         <Button onClick={() => {
           handleRestart(1800);
-        }}>+ 30 min</Button>
+        }}>30 min</Button>
+        <Button onClick={() => {
+          handleRestart(2700);
+        }}>45 min</Button>
         <Button onClick={() => {
           handleRestart(3600);
-        }}>+ 1 hour</Button>
+        }}>1 hour</Button>
       </div>
     </div>
   );
