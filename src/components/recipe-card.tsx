@@ -1,4 +1,3 @@
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import {
   Card,
   CardContent,
@@ -17,32 +16,36 @@ type RecipeCardProps = {
 };
 
 export default function RecipeCard({ id, tags, name, image }: RecipeCardProps) {
-  const formattedTags = tags ? tags.split(",") : [];
+  const formattedTags = tags ? tags.split(",").sort() : [];
   return (
-    <Card className="max-w-sm w-full">
+    <Card className="w-full max-w-sm">
       <CardHeader>
-        <AspectRatio ratio={16 / 9}>
-          <Image
-            src={image}
-            alt="Recipe Image"
-            className="mx-auto rounded-md object-cover"
-            width={150}
-            height={200}
-          />
-        </AspectRatio>
+        <Image
+          src={image}
+          alt="Recipe Image"
+          className="mx-auto rounded-md object-cover"
+          width={150}
+          height={200}
+        />
         <CardTitle className="text-lg">{name}</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="flex gap-2">
           {formattedTags.map((tag) => (
-            <p key={tag} className="text-sm text-muted-foreground cursor-pointer bg-background px-2 py-1 rounded-full">
+            <p
+              key={tag}
+              className="text-muted-foreground bg-background cursor-pointer rounded-full px-2 py-1 text-sm"
+            >
               {tag}
             </p>
           ))}
         </div>
       </CardContent>
       <CardFooter>
-        <Link href={`/recipe?i=${id}`} className="bg-main hover:bg-main/80 p-2 rounded-full">
+        <Link
+          href={`/recipe?i=${id}`}
+          className="bg-main hover:bg-main/80 rounded-full p-2"
+        >
           <p>See more</p>
         </Link>
       </CardFooter>
