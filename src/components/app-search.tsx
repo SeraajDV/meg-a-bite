@@ -21,7 +21,7 @@ export default function AppSearch() {
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="mb-2">What&apos;s cooking?</DialogTitle>
+          <DialogTitle className="mb-2">What&apos;s for dinner?</DialogTitle>
           <AppSearchForm />
         </DialogHeader>
       </DialogContent>
