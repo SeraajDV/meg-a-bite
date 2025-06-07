@@ -17,8 +17,9 @@ type RecipeCardProps = {
 };
 
 export default function RecipeCard({ id, tags, name, image }: RecipeCardProps) {
+  const formattedTags = tags ? tags.split(",") : [];
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="max-w-sm w-full">
       <CardHeader>
         <AspectRatio ratio={16 / 9}>
           <Image
@@ -32,7 +33,13 @@ export default function RecipeCard({ id, tags, name, image }: RecipeCardProps) {
         <CardTitle className="text-lg">{name}</CardTitle>
       </CardHeader>
       <CardContent>
-        <p>{tags}</p>
+        <div className="flex gap-2">
+          {formattedTags.map((tag) => (
+            <p key={tag} className="text-sm text-muted-foreground cursor-pointer bg-background px-2 py-1 rounded-full">
+              {tag}
+            </p>
+          ))}
+        </div>
       </CardContent>
       <CardFooter>
         <Link href={`/recipe?i=${id}`} className="bg-main hover:bg-main/80 p-2 rounded-full">

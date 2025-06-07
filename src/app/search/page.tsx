@@ -25,7 +25,7 @@ export default async function Page({
   return (
     <div className="p-2">
       <Heading>Search recipe</Heading>
-      <h1>
+      <h1 className="mb-6">
         You searched for: {capitalizedSearchTerm}{" "}
         <span>({recipes.meals.length} results)</span>
       </h1>
