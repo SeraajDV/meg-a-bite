@@ -13,7 +13,7 @@ export default async function Page({
 
   const recipes = await getRecipes(s as string);
 
-  if (!recipes) {
+  if (recipes.meals.length === 0) {
     return (
       <div className="p-2">
         <Heading>Search recipe</Heading>
@@ -21,9 +21,6 @@ export default async function Page({
       </div>
     );
   }
-
-  // const recipe = recipes.meals[0];
-  // console.log(recipe);
 
   return (
     <div className="p-2">

@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  ArrowRightLeft,
-  BookOpenText,
-  FolderSearch,
-  Home,
-  Sheet,
-  Timer,
-} from "lucide-react";
+import { ArrowRightLeft, BookOpenText, Home, Sheet, Timer } from "lucide-react";
 
 import {
   Sidebar,
@@ -28,11 +21,6 @@ const items = [
     title: "Home",
     url: "/",
     icon: Home,
-  },
-  {
-    title: "Search Recipe",
-    url: "/search",
-    icon: FolderSearch,
   },
   {
     title: "My Cookbook",
@@ -69,8 +57,14 @@ export function AppSidebar() {
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={pathname === item.url}>
                     <Link href={item.url}>
-                      <item.icon className={pathname === item.url ? "text-main" : ""} />
-                      <span className={pathname === item.url ? "text-main" : ""}>{item.title}</span>
+                      <item.icon
+                        className={pathname === item.url ? "text-main" : ""}
+                      />
+                      <span
+                        className={pathname === item.url ? "text-main" : ""}
+                      >
+                        {item.title}
+                      </span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
