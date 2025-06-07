@@ -51,9 +51,18 @@ export default async function Page({
                       key.startsWith("strIngredient") &&
                       recipe[key as keyof typeof recipe],
                   )
-                  .map((key, index) => (
-                    <li key={index}>{recipe[key as keyof typeof recipe]}</li>
-                  ))}
+                  .map((key, index) => {
+                    const measurementKey = `strMeasure${key.replace(
+                      "strIngredient",
+                      "",
+                    )}`;
+                    return (
+                      <li key={index}>
+                        {recipe[key as keyof typeof recipe]}{" - "}
+                        {recipe[measurementKey as keyof typeof recipe]}
+                      </li>
+                    );
+                  })}
               </ul>
             </CardContent>
           </Card>
