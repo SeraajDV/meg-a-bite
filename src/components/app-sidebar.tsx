@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/sidebar";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useUser } from "@stackframe/stack";
 
 // Menu items.
 const items = [
@@ -47,10 +46,6 @@ const items = [
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const user = useUser();
-  if (!user) {
-    items.splice(1, 1);
-  }
   return (
     <Sidebar>
       <SidebarContent>
