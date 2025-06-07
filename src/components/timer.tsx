@@ -68,7 +68,7 @@ export default function Timer({
     });
 
   return (
-    <div className="flex flex-col items-center justify-center">
+    <div className="flex flex-1 flex-col items-center justify-center">
       <div className="grid auto-cols-max grid-flow-col gap-5 text-center">
         <div className="flex flex-col">
           <span className="countdown font-mono text-6xl">

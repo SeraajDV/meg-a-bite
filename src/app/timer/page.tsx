@@ -3,7 +3,7 @@ import Timer from "@/components/timer";
 
 export default function Page() {
   return (
-    <div className="p-2">
+    <div className="flex min-h-2/3 flex-col justify-between p-2 overflow-x-hidden">
       <Heading>Timer</Heading>
       <Timer />
     </div>
