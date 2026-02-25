@@ -1,47 +1,21 @@
 "use client";
 
-import { SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import Nav from "@/components/nav";
 import { Authenticated, Unauthenticated } from "convex/react";
 
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-10 bg-background p-4 border-b-2 border-slate-200 dark:border-slate-800 flex flex-row justify-between items-center">
-        Meg-a-bite
-        <UserButton />
-      </header>
-      <main className="p-8 flex flex-col gap-8">
-        <h1 className="text-4xl font-bold text-center">
-          Meg-a-bite
-        </h1>
+      <main className="w-full flex flex-col">
         <Authenticated>
-          <Content />
+          <Nav />
+          <h1>Welcome back!</h1>
         </Authenticated>
         <Unauthenticated>
-          <SignInForm />
+          <h1>Welcome to Meg-a-bite!</h1>
+          <p>Please sign in or sign up to view and share recipes.</p>
         </Unauthenticated>
       </main>
     </>
   );
-}
-
-function SignInForm() {
-  return (
-    <div className="flex flex-col gap-8 w-96 mx-auto">
-      <SignInButton mode="modal">
-        <button className="bg-foreground text-background px-4 py-2 rounded-md">
-          Sign in
-        </button>
-      </SignInButton>
-      <SignUpButton mode="modal">
-        <button className="bg-foreground text-background px-4 py-2 rounded-md">
-          Sign up
-        </button>
-      </SignUpButton>
-    </div>
-  );
-}
-
-function Content() {
-  return <h1>hi</h1>;
 }
