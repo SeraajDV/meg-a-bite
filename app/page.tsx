@@ -1,6 +1,7 @@
 "use client";
 
 import Nav from "@/components/nav";
+import { SignIn, SignInButton } from "@clerk/nextjs";
 import { Authenticated, Unauthenticated } from "convex/react";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <Unauthenticated>
           <h1>Welcome to Meg-a-bite!</h1>
           <p>Please sign in or sign up to view and share recipes.</p>
+          <SignInButton/>
         </Unauthenticated>
       </main>
     </>
